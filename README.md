@@ -1,6 +1,6 @@
 # Website M2R Garage
 
-Website satu halaman untuk **M2R Garage — Mekanik Rasa-Rasa**, bengkel motor di Purwokerto. Dibangun sesuai `PRD-M2R-Garage.md`: mobile-first, CTA utama ke WhatsApp, SEO lokal, dan konten yang mudah diubah tanpa menyentuh komponen.
+Website satu halaman untuk **M2R Garage — Mekanik Rasa-Rasa**, bengkel motor di Purwokerto.
 
 ## Menjalankan
 
