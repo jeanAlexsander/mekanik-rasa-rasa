@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { site } from "@/content/site";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { btnPrimary, btnSecondary } from "@/components/ui/button-styles";
 import { WaButton } from "@/components/ui/wa-button";
@@ -19,19 +18,19 @@ export function Hero() {
         <StaggerGroup onLoad stagger={0.09}>
           <StaggerItem>
             <h1 className="font-display text-4xl font-bold uppercase italic leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-6xl">
-              Bengkel Motor
+              Menerima segala
               <br />
-              <span className="text-magenta">di Purwokerto Timur</span>
+              <span className="text-magenta">rasa-rasa</span>
+              <br />
+              motor Anda
             </h1>
-            <p className="mt-4 font-display text-base font-semibold text-white sm:text-lg">
-              {site.slogan}
-            </p>
           </StaggerItem>
 
           <StaggerItem>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-fog sm:text-lg">
-              M2R Garage melayani servis rutin, ganti oli, tune up, servis CVT,
-              rem, dan kelistrikan di Arcawinangun. Biaya dikonfirmasi sebelum
+              M2R Garage adalah bengkel motor di Purwokerto Timur, tepatnya di
+              Arcawinangun. Kami melayani servis rutin, ganti oli, tune up,
+              servis CVT, rem, dan kelistrikan. Biaya dikonfirmasi sebelum
               pengerjaan.
             </p>
           </StaggerItem>
