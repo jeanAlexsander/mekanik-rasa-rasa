@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/content/site";
-import { localBusinessJsonLdString } from "@/lib/jsonld";
+import { siteJsonLdString } from "@/lib/jsonld";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
 
@@ -20,8 +20,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const title = `${site.name} — Bengkel Motor ${site.address.city}`;
-const description = `${site.shortDescription} Alamat: ${site.address.street}, ${site.address.village}, ${site.address.district}. Chat WhatsApp ${site.whatsapp.display}.`;
+const title = `Bengkel Motor Purwokerto Timur | ${site.name}`;
+const description = site.shortDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,16 +31,6 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: site.name,
-  keywords: [
-    `bengkel motor ${site.address.city}`,
-    "bengkel motor Purwokerto",
-    "servis motor Purwokerto",
-    "ganti oli Purwokerto",
-    "servis CVT Purwokerto",
-    "tune up motor Purwokerto",
-    "M2R Garage",
-    "Mekanik Rasa-Rasa",
-  ],
   authors: [{ name: site.name }],
   creator: site.name,
   publisher: site.name,
@@ -99,7 +89,7 @@ export default function RootLayout({
         {process.env.VERCEL ? <Analytics /> : null}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: localBusinessJsonLdString() }}
+          dangerouslySetInnerHTML={{ __html: siteJsonLdString() }}
         />
       </body>
     </html>

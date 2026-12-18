@@ -1,4 +1,4 @@
-import { formatPrice, services, type ServiceIcon } from "@/content/services";
+import { services, type ServiceIcon } from "@/content/services";
 import { serviceWaMessage } from "@/lib/wa";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { WaButton } from "@/components/ui/wa-button";
@@ -33,7 +33,7 @@ export function Services() {
               <span className="text-magenta">rasanya kami tangani.</span>
             </>
           }
-          description="Dari servis harian sampai perbaikan yang bikin motor rewel. Harga di bawah adalah estimasi awal, konfirmasi tipe motor Anda via WhatsApp."
+          description="Dari servis harian sampai perbaikan yang bikin motor rewel. Pilih layanan dan hubungi kami via WhatsApp untuk tanya biaya sesuai tipe motor Anda."
         />
 
         <StaggerGroup className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,22 +54,14 @@ export function Services() {
                     {service.description}
                   </p>
 
-                  <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/10 pt-4">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-fog/70">
-                        Mulai dari
-                      </p>
-                      <p className="font-display text-lg font-bold text-white">
-                        {formatPrice(service.price)}
-                      </p>
-                    </div>
+                  <div className="mt-auto pt-5">
                     <WaButton
                       location={`layanan:${service.slug}`}
                       message={serviceWaMessage(service.name)}
-                      ariaLabel={`Tanya layanan ${service.name} via WhatsApp`}
+                      ariaLabel={`Tanya via WhatsApp: ${service.name}`}
                       className={btnSmall}
                     >
-                      Tanya
+                      Tanya via WhatsApp
                     </WaButton>
                   </div>
                 </article>
@@ -91,11 +83,6 @@ export function Services() {
             Tanya via WhatsApp
           </WaButton>
         </div>
-
-        <p className="mt-4 text-xs leading-relaxed text-fog/80">
-          * Harga estimasi dapat berubah tergantung tipe motor dan sparepart yang
-          dipakai. Estimasi final disampaikan sebelum pengerjaan.
-        </p>
       </div>
     </section>
   );

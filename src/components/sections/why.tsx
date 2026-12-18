@@ -2,13 +2,7 @@ import { site } from "@/content/site";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { btnSecondary } from "@/components/ui/button-styles";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
-import {
-  ArrowRightIcon,
-  BadgeCheckIcon,
-  ReceiptIcon,
-  ShieldCheckIcon,
-  WrenchIcon,
-} from "@/components/ui/icons";
+import { ArrowRightIcon } from "@/components/ui/icons";
 
 const reasons = [
   {
@@ -16,28 +10,24 @@ const reasons = [
     title: "Garansi servis",
     description:
       "Kalau hasilnya belum beres, balik lagi. Kami cek ulang tanpa biaya jasa.",
-    Icon: ShieldCheckIcon,
   },
   {
     number: "02",
     title: "Sparepart asli",
     description:
       "Part yang dipasang jelas asal-usulnya. Tidak ada part abal-abal yang bikin motor cepat rusak lagi.",
-    Icon: BadgeCheckIcon,
   },
   {
     number: "03",
     title: "Mekanik berpengalaman",
     description:
       "Terbiasa menangani motor harian, matic, bebek, sampai motor modifikasi kesayangan.",
-    Icon: WrenchIcon,
   },
   {
     number: "04",
     title: "Transparansi harga",
     description:
       "Estimasi biaya disampaikan sebelum dikerjakan. Tidak ada biaya kejutan saat ambil motor.",
-    Icon: ReceiptIcon,
   },
 ];
 
@@ -79,21 +69,16 @@ export function Why() {
         </div>
 
         <StaggerGroup className="grid gap-4 sm:grid-cols-2">
-          {reasons.map(({ number, title, description, Icon }) => (
+          {reasons.map(({ number, title, description }) => (
             <StaggerItem
               key={number}
               as="article"
               className="rounded-xl border border-white/10 bg-ink p-6 transition-colors hover:border-white/25"
             >
-              <div className="flex items-start justify-between">
-                <span className="flex size-11 items-center justify-center rounded-lg border border-magenta/20 bg-magenta/10 text-magenta">
-                  <Icon className="size-5" />
-                </span>
-                <span className="font-display text-xl font-bold text-white/15">
-                  {number}
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold uppercase tracking-tight text-white">
+              <span className="font-display text-xl font-bold text-white/15">
+                {number}
+              </span>
+              <h3 className="mt-2 font-display text-lg font-bold uppercase tracking-tight text-white">
                 {title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-fog">

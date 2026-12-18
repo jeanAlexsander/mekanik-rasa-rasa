@@ -13,7 +13,6 @@ export function buildLocalBusinessJsonLd() {
     telephone: `+${site.whatsapp.number}`,
     image: `${site.url}/images/logo.png`,
     logo: `${site.url}/images/logo.png`,
-    priceRange: `Rp ${Math.min(...services.map((service) => service.price)).toLocaleString("id-ID")} – Rp ${Math.max(...services.map((service) => service.price)).toLocaleString("id-ID")}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: `${site.address.street}, ${site.address.village}, ${site.address.district}`,
@@ -54,6 +53,22 @@ export function buildLocalBusinessJsonLd() {
   };
 }
 
-export function localBusinessJsonLdString() {
-  return JSON.stringify(buildLocalBusinessJsonLd()).replace(/</g, "\\u003c");
+export function siteJsonLdString() {
+  const { "@context": context, ...business } = buildLocalBusinessJsonLd();
+
+  return JSON.stringify({
+    "@context": context,
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: site.url,
+        name: site.name,
+        alternateName: site.altName,
+        inLanguage: "id",
+        publisher: { "@id": business["@id"] },
+      },
+      business,
+    ],
+  }).replace(/</g, "\\u003c");
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { site } from "@/content/site";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { btnPrimary, btnSecondary } from "@/components/ui/button-styles";
 import { WaButton } from "@/components/ui/wa-button";
@@ -6,16 +7,6 @@ import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 
 const marqueeText =
   "M2R GARAGE ✦ MEKANIK RASA-RASA ✦ MENERIMA SEGALA RASA-RASA MOTOR ANDA ✦ ";
-
-const motorcycleBrands = [
-  { name: "Yamaha", logo: "/images/brands/yamaha.svg" },
-  { name: "Honda", logo: "/images/brands/honda.svg" },
-  { name: "Vespa", logo: "/images/brands/vespa.svg" },
-  { name: "Suzuki", logo: "/images/brands/suzuki.svg" },
-  { name: "Kawasaki", logo: "/images/brands/kawasaki.svg" },
-];
-
-const brandSequence = Array.from({ length: 8 }, () => motorcycleBrands).flat();
 
 export function Hero() {
   return (
@@ -28,19 +19,20 @@ export function Hero() {
         <StaggerGroup onLoad stagger={0.09}>
           <StaggerItem>
             <h1 className="font-display text-4xl font-bold uppercase italic leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-6xl">
-              Menerima segala
+              Bengkel Motor
               <br />
-              <span className="text-magenta">rasa-rasa</span>
-              <br />
-              motor Anda
+              <span className="text-magenta">di Purwokerto Timur</span>
             </h1>
+            <p className="mt-4 font-display text-base font-semibold text-white sm:text-lg">
+              {site.slogan}
+            </p>
           </StaggerItem>
 
           <StaggerItem>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-fog sm:text-lg">
-              Servis rutin, ganti oli, tune up, CVT, rem, sampai kelistrikan.
-              Mekanik berpengalaman, sparepart jelas, dan harga disepakati sebelum
-              dikerjakan.
+              M2R Garage melayani servis rutin, ganti oli, tune up, servis CVT,
+              rem, dan kelistrikan di Arcawinangun. Biaya dikonfirmasi sebelum
+              pengerjaan.
             </p>
           </StaggerItem>
 
@@ -107,43 +99,6 @@ export function Hero() {
               </span>
             </div>
           ))}
-        </div>
-      </div>
-
-      <div className="relative overflow-hidden border-b border-white/10 bg-ink-2/50 py-3">
-        <div className="motion-safe:[mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-          <div className="motorcycle-brand-track flex w-max motion-reduce:w-full">
-            {[false, true].map((isCopy) => (
-              <ul
-                key={isCopy ? "copy" : "original"}
-                aria-label="Merek motor"
-                aria-hidden={isCopy || undefined}
-                className={`flex shrink-0 items-center gap-x-5 px-2.5 sm:gap-x-7 sm:px-3.5 motion-safe:min-w-screen motion-safe:justify-between motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-2 ${isCopy ? "motion-reduce:hidden" : ""}`}
-              >
-                {brandSequence.map(({ name, logo }, index) => {
-                  const isRepeat = index >= motorcycleBrands.length;
-
-                  return (
-                    <li
-                      key={`${name}-${index}`}
-                      aria-hidden={isRepeat || undefined}
-                      className={`flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-xs font-semibold uppercase tracking-wider text-fog sm:text-sm ${isRepeat ? "motion-reduce:hidden" : ""}`}
-                    >
-                      <Image
-                        src={logo}
-                        alt=""
-                        width={38}
-                        height={22}
-                        loading="eager"
-                        className="h-[22px] w-[38px] object-contain"
-                      />
-                      {name}
-                    </li>
-                  );
-                })}
-              </ul>
-            ))}
-          </div>
         </div>
       </div>
     </section>

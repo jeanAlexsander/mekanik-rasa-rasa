@@ -24,11 +24,9 @@ npm run lint    # cek ESLint
 | Yang diubah | File |
 | --- | --- |
 | Nama, WhatsApp, alamat, jam buka, sosial media, link Maps | `src/content/site.ts` |
-| Daftar layanan & estimasi harga | `src/content/services.ts` |
+| Daftar layanan | `src/content/services.ts` |
 | Slot foto galeri | `src/content/gallery.ts` + `public/images/galeri/` |
 | Testimoni | `src/content/testimonials.ts` |
-
-> Bagian `TODO` di file konten masih memakai data contoh (harga layanan, jam buka, testimoni). Ganti sebelum situs dipublikasikan.
 
 ### Menambah foto galeri
 
@@ -48,7 +46,7 @@ Selama `src` kosong, kotak placeholder "Foto segera hadir" akan tampil.
 
 ### Mengganti testimoni
 
-Edit `src/content/testimonials.ts`, isi ulasan asli, lalu hapus `placeholder: true` agar label "Contoh ulasan" hilang.
+Edit `src/content/testimonials.ts` untuk memperbarui ringkasan ulasan Google Maps. Tautan profil bengkel ada di `site.maps.shortUrl` pada `src/content/site.ts`.
 
 ### Logo
 
@@ -75,17 +73,15 @@ scripts          pengolah logo
 
 1. Push repo ke GitHub.
 2. Import repo di Vercel — framework terdeteksi otomatis (Next.js).
-3. Set environment variable `NEXT_PUBLIC_SITE_URL` ke domain final, contoh `https://m2rgarage.com`.
+3. Di pengaturan Production, set `NEXT_PUBLIC_SITE_URL` ke `https://mekanik-rasa-rasa.vercel.app` atau domain resmi penggantinya. Kode memakai alamat Vercel tersebut jika variabel tidak disetel.
 4. Deploy. HTTPS aktif otomatis.
 
 ## Checklist setelah rilis
 
-- [ ] Ganti harga layanan dengan harga asli.
-- [ ] Isi jam buka asli dan cek ulang halaman Lokasi.
+- [ ] Cek ulang jam buka pada halaman Lokasi jika jadwal bengkel berubah.
 - [ ] Unggah foto galeri asli.
-- [ ] Ganti testimoni contoh dengan ulasan pelanggan asli.
 - [ ] Set `NEXT_PUBLIC_SITE_URL` ke domain final.
-- [ ] Daftarkan situs di Google Search Console.
+- [ ] Verifikasi URL produksi di Google Search Console, kirim `sitemap.xml`, lalu gunakan Inspeksi URL untuk meminta pengindeksan beranda.
 - [ ] Buat/perbarui Google Business Profile (alamat, jam, foto, tautan website).
 - [ ] Uji hasil schema `AutoRepair` di Rich Results Test.
 - [ ] Cek Lighthouse mobile (target performa & aksesibilitas tinggi).

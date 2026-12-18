@@ -1,14 +1,13 @@
-/**
- * Data inti M2R Garage.
- * Bagian bertanda TODO perlu diganti dengan data asli dari pemilik bengkel.
- */
+/** Data inti M2R Garage. */
 export const site = {
   name: "M2R Garage",
   altName: "Mekanik Rasa-Rasa",
   slogan: "Menerima segala rasa-rasa motor Anda",
   shortDescription:
-    "Bengkel motor M2R Garage di Purwokerto. Servis rutin, ganti oli, tune up, servis CVT, rem, dan kelistrikan dengan harga transparan.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://m2rgarage.vercel.app",
+    "M2R Garage adalah bengkel motor di Arcawinangun, Purwokerto Timur. Servis CVT, ganti oli, tune up, rem, dan kelistrikan. Tanya estimasi via WhatsApp.",
+  url: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://mekanik-rasa-rasa.vercel.app",
+  ).origin,
   whatsapp: {
     number: "6282313522628",
     display: "+62 823-1352-2628",
@@ -30,7 +29,7 @@ export const site = {
     longitude: 109.2568284,
   },
   maps: {
-    shortUrl: "https://maps.app.goo.gl/unBZUM6cCsA3xxh29",
+    shortUrl: "https://maps.app.goo.gl/D6XostALmyyr3h4x6",
     embedUrl:
       "https://www.google.com/maps?q=" +
       encodeURIComponent(
@@ -43,12 +42,11 @@ export const site = {
         "Jl. Martadireja 1 No.99B, Arcawinangun, Kec. Purwokerto Timur, Kabupaten Banyumas, Jawa Tengah 53111",
       ),
   },
-  // TODO: jam buka masih contoh. Sesuaikan dengan jam operasional asli.
   hours: [
     {
       label: "Senin – Sabtu",
-      time: "08.00 – 20.00",
-      opens: "08:00",
+      time: "10.00 – 20.00",
+      opens: "10:00",
       closes: "20:00",
       days: [
         "Monday",
@@ -61,9 +59,9 @@ export const site = {
     },
     {
       label: "Minggu",
-      time: "09.00 – 16.00",
-      opens: "09:00",
-      closes: "16:00",
+      time: "13.30 – 20.00",
+      opens: "13:30",
+      closes: "20:00",
       days: ["Sunday"],
     },
   ],
